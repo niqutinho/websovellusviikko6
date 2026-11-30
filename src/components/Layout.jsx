@@ -11,10 +11,10 @@ const Layout = () => {
 
   return (
     <>
-      <header className="app-header">
-        <h1>My App</h1>
+      <header className="mb-8 flex flex-wrap items-center justify-between gap-6">
+        <h1 className="m-0 text-3xl font-bold">My App</h1>
         <nav aria-label="Main navigation">
-          <ul className="navigation-list">
+          <ul className="m-0 flex list-none gap-4 p-0 *:text-blue-700 *:hover:text-blue-900">
             <li>
               <Link to="/">Home</Link>
             </li>

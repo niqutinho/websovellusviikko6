@@ -5,19 +5,19 @@ const Home = () => {
   const {mediaArray} = useMedia();
 
   return (
-    <section>
-      <h2>My Media</h2>
-      <div className="media-table-container">
-        <table className="media-table">
+    <section className="space-y-4">
+      <h2 className="text-2xl font-bold">My Media</h2>
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse text-left">
           <thead>
-            <tr>
-              <th scope="col">Thumbnail</th>
-              <th scope="col">Title</th>
-              <th scope="col">Username</th>
-              <th scope="col">Description</th>
-              <th scope="col">Created</th>
-              <th scope="col">Size</th>
-              <th scope="col">Type</th>
+            <tr className="bg-slate-100 *:p-3 *:border-b *:border-slate-300">
+              <th className="text-left" scope="col">Thumbnail</th>
+              <th className="text-left" scope="col">Title</th>
+              <th className="text-left" scope="col">Username</th>
+              <th className="text-left" scope="col">Description</th>
+              <th className="text-left" scope="col">Created</th>
+              <th className="text-left" scope="col">Size</th>
+              <th className="text-left" scope="col">Type</th>
             </tr>
           </thead>
           <tbody>

@@ -3,23 +3,23 @@ import {Link} from 'react-router';
 
 const MediaRow = ({item}) => {
   return (
-    <tr>
+    <tr className="border-b border-slate-200 *:p-3">
       <td>
         <Link
-          className="media-select-link"
+          className="inline-block focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blue-600"
           to="/single"
           state={item}
           aria-label={`View ${item.title}`}
         >
           <img
-            className="media-thumbnail"
+            className="block size-20 rounded object-cover"
             src={item.thumbnail}
             alt={item.title}
           />
         </Link>
       </td>
-      <td>
-        <Link className="media-title-link" to="/single" state={item}>
+      <td className="p-3">
+        <Link className="text-blue-700 hover:underline" to="/single" state={item}>
           {item.title}
         </Link>
       </td>
