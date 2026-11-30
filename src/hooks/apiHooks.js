@@ -1,8 +1,10 @@
 import {useCallback, useEffect, useState} from 'react';
+import {useNavigate} from 'react-router';
 import {fetchData} from '../utils/fetchData';
 
 const useMedia = () => {
   const [mediaArray, setMediaArray] = useState([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const getMedia = async () => {
@@ -47,7 +49,37 @@ const useMedia = () => {
     });
   };
 
-  return {mediaArray, postMedia};
+  const deleteMedia = async (mediaId, token) => {
+    const result = await fetchData(
+      `${import.meta.env.VITE_MEDIA_API}/media/${mediaId}`,
+      {
+        method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    );
+    navigate(0);
+    return result;
+  };
+
+  const modifyMedia = async (mediaId, inputs, token) => {
+    const result = await fetchData(
+      `${import.meta.env.VITE_MEDIA_API}/media/${mediaId}`,
+      {
+        method: 'PUT',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(inputs),
+      },
+    );
+    navigate(0);
+    return result;
+  };
+
+  return {mediaArray, postMedia, deleteMedia, modifyMedia};
 };
 
 const useFile = () => {

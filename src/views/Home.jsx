@@ -18,6 +18,7 @@ const Home = () => {
               <th className="text-left" scope="col">Created</th>
               <th className="text-left" scope="col">Size</th>
               <th className="text-left" scope="col">Type</th>
+              <th className="text-left" scope="col">Actions</th>
             </tr>
           </thead>
           <tbody>
