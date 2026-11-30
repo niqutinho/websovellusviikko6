@@ -82,6 +82,63 @@ const useMedia = () => {
   return {mediaArray, postMedia, deleteMedia, modifyMedia};
 };
 
+const useLike = () => {
+  const postLike = useCallback(async (mediaId, token) => {
+    return fetchData(`${import.meta.env.VITE_MEDIA_API}/likes`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({media_id: mediaId}),
+    });
+  }, []);
+
+  const deleteLike = useCallback(async (likeId, token) => {
+    return fetchData(`${import.meta.env.VITE_MEDIA_API}/likes/${likeId}`, {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  }, []);
+
+  const getLikeCountByMediaId = useCallback(async (mediaId) => {
+    try {
+      return await fetchData(
+        `${import.meta.env.VITE_MEDIA_API}/likes/count/${mediaId}`,
+      );
+    } catch (error) {
+      if (error instanceof Error && error.message === 'No likes found') {
+        return {count: 0};
+      }
+
+      throw error;
+    }
+  }, []);
+
+  const getLikeByUser = useCallback(async (mediaId, token) => {
+    try {
+      return await fetchData(
+        `${import.meta.env.VITE_MEDIA_API}/likes/bymedia/user/${mediaId}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        },
+      );
+    } catch (error) {
+      if (error instanceof Error && error.message === 'Like not found') {
+        return null;
+      }
+
+      throw error;
+    }
+  }, []);
+
+  return {postLike, deleteLike, getLikeCountByMediaId, getLikeByUser};
+};
+
 const useFile = () => {
   const postFile = async (file, token) => {
     const formData = new FormData();
@@ -140,4 +197,4 @@ const useUser = () => {
   return {getUserByToken, postUser};
 };
 
-export {useAuthentication, useFile, useMedia, useUser};
+export {useAuthentication, useFile, useLike, useMedia, useUser};

@@ -1,4 +1,5 @@
 import {useLocation, useNavigate} from 'react-router';
+import Likes from '../components/Likes';
 
 const Single = () => {
   const {state: item} = useLocation();
@@ -34,6 +35,7 @@ const Single = () => {
           Go back
         </button>
       </div>
+      <Likes mediaId={item.media_id} />
       <div className="single-view-content">
         {isImage && <img src={item.filename} alt={item.title} />}
         {isVideo && <video src={item.filename} controls />}
